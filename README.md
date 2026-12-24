@@ -22,6 +22,10 @@ Extrais d’abord Caltech-101 dans `data/101_ObjectCategories/`. La commande `--
 
 Importe n’importe quelle photo JPEG, PNG ou WebP (10 Mo maximum). Pour une image transparente, l’application retire les marges et remplace la transparence restante par du gris neutre. La recherche renvoie les trois plus proches parmi les images de Caltech-101, y compris pour un sujet absent de la galerie.
 
+## Résultats de la recherche
+
+Sur 505 photos de test réparties sur les 101 catégories de Caltech-101, **89,0 %** des trois premiers résultats avaient la même catégorie que la photo de requête avec MobileCLIP, contre **34,1 %** avec HSV + LBP + HOG. Les photos de test étaient exclues de la galerie utilisée pour cette comparaison.
+
 ## Jeu de données
 
 Télécharger [Caltech-101 depuis CaltechDATA](https://data.caltech.edu/records/mzrjq-6wc02), puis extraire `101_ObjectCategories.tar.gz` depuis l’archive téléchargée et placer le dossier `101_ObjectCategories` ainsi :
