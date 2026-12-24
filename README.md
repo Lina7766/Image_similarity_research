@@ -4,9 +4,9 @@ Projet académique de recherche d’images par contenu, utilisant le jeu de donn
 
 ## État du projet
 
-L’application Streamlit propose deux modes. **Par sujet** utilise les signatures d’image MobileCLIP pour retrouver des objets et des scènes similaires. **Couleur, texture et contours** utilise HSV, LBP et HOG. Les notebooks détaillent et évaluent le pipeline HSV + LBP du cahier des charges.
+L’application Streamlit utilise les signatures d’image MobileCLIP pour retrouver les trois images les plus similaires à la photo importée. Les notebooks détaillent et évaluent le pipeline HSV + LBP du cahier des charges.
 
-L’indexation des signatures constitue la phase d’apprentissage du pipeline classique. MobileCLIP est préentraîné et calcule les signatures du mode Par sujet.
+L’indexation des signatures constitue la phase d’apprentissage du pipeline classique. MobileCLIP est préentraîné et calcule les signatures utilisées par l’application.
 
 ## Lancer l’application Streamlit
 
@@ -18,7 +18,7 @@ python build_index.py --semantic
 python -m streamlit run app.py
 ```
 
-Extrais d’abord Caltech-101 dans `data/101_ObjectCategories/`. La commande `--semantic` télécharge le [modèle MobileCLIP-S0 au format ONNX](https://huggingface.co/Xenova/mobileclip_s0) et indexe la galerie une fois sur CPU. Les recherches suivantes s’exécutent en local. Pour activer le mode classique, construis aussi son index avec `python build_index.py`. L’application et les scripts fonctionnent sans Jupyter.
+Extrais d’abord Caltech-101 dans `data/101_ObjectCategories/`. La commande `--semantic` télécharge le [modèle MobileCLIP-S0 au format ONNX](https://huggingface.co/Xenova/mobileclip_s0) et indexe la galerie une fois sur CPU. Les recherches suivantes s’exécutent en local. L’application et les scripts fonctionnent sans Jupyter.
 
 Importe n’importe quelle photo JPEG, PNG ou WebP (10 Mo maximum). Pour une image transparente, l’application retire les marges et remplace la transparence restante par du gris neutre. La recherche renvoie les trois plus proches parmi les images de Caltech-101, y compris pour un sujet absent de la galerie.
 
