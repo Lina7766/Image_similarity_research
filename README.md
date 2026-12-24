@@ -4,9 +4,9 @@ Projet académique de recherche d’images par contenu, utilisant le jeu de donn
 
 ## État du projet
 
-L’application Streamlit permet d’importer une photo et de retrouver les trois images les plus proches avec les signatures HSV et LBP. Les notebooks détaillent le pipeline et ses résultats.
+L’application Streamlit propose deux modes. **Par sujet** utilise les signatures d’image MobileCLIP pour retrouver des objets et des scènes similaires. **Couleur, texture et contours** utilise HSV, LBP et HOG. Les notebooks détaillent et évaluent le pipeline HSV + LBP du cahier des charges.
 
-Les choix de paramètres et de distances seront précisés à mesure que les expériences avancent. L’indexation des signatures constitue la phase d’apprentissage prévue ; aucun modèle entraîné n’est encore implémenté.
+L’indexation des signatures constitue la phase d’apprentissage du pipeline classique. MobileCLIP est préentraîné et calcule les signatures du mode Par sujet.
 
 ## Lancer l’application Streamlit
 
@@ -14,13 +14,13 @@ Depuis la racine du projet, dans ton environnement Python :
 
 ```powershell
 python -m pip install -r requirements.txt
-python build_index.py
+python build_index.py --semantic
 python -m streamlit run app.py
 ```
 
-Si `data/index_caltech101.npz` existe déjà, passe la commande `python build_index.py`. Pour créer l’index, extrais d’abord Caltech-101 dans `data/101_ObjectCategories/`. L’application et la reconstruction de l’index fonctionnent sans Jupyter.
+Extrais d’abord Caltech-101 dans `data/101_ObjectCategories/`. La commande `--semantic` télécharge le [modèle MobileCLIP-S0 au format ONNX](https://huggingface.co/Xenova/mobileclip_s0) et indexe la galerie une fois sur CPU. Les recherches suivantes s’exécutent en local. Pour activer le mode classique, construis aussi son index avec `python build_index.py`. L’application et les scripts fonctionnent sans Jupyter.
 
-Importe un JPEG, un PNG ou un WebP (10 Mo maximum). Cette première version compare la photo entière à Caltech-101 et affiche trois résultats avec leurs distances HSV + LBP. La détection d’objets et le recadrage manuel sont les prochaines étapes.
+Importe n’importe quelle photo JPEG, PNG ou WebP (10 Mo maximum). Pour une image transparente, l’application retire les marges et remplace la transparence restante par du gris neutre. La recherche renvoie les trois plus proches parmi les images de Caltech-101, y compris pour un sujet absent de la galerie.
 
 ## Jeu de données
 
