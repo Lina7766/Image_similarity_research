@@ -37,7 +37,11 @@ st.set_page_config(page_title="Recherche par image", page_icon=":material/image_
 with st.container(horizontal_alignment="center"):
     page = st.container(width=1100)
 page.title("Recherche par image")
-page.write("Retrouve les trois images les plus proches de ta photo dans Caltech-101.")
+page.write(
+    "Importe une photo ou lance l’exemple. Le modèle MobileCLIP compare le contenu visuel "
+    "de la photo aux images de la galerie Caltech-101. L’application affiche les trois "
+    "images les plus proches, classées par distance croissante."
+)
 
 if not GALLERY.is_dir():
     page.warning("Galerie introuvable. Télécharge Caltech-101 et extrais les images dans `data/101_ObjectCategories/`.")
