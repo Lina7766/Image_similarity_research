@@ -36,7 +36,7 @@ def select_example():
 st.set_page_config(page_title="Recherche par image", page_icon=":material/image_search:", layout="wide")
 with st.container(horizontal_alignment="center"):
     page = st.container(width=1100)
-page.title("Recherche par image")
+page.title(":green[Recherche par image]")
 page.write(
     "Importe une photo ou lance l’exemple. Le modèle MobileCLIP compare le contenu visuel "
     "de la photo aux images de la galerie Caltech-101. L’application affiche les trois "
@@ -74,13 +74,13 @@ with query_panel:
     import_feedback = st.container()
     st.button(
         "Essayer avec une image", icon=":material/image_search:",
-        on_click=select_example, disabled=not EXAMPLE.is_file(),
+        type="primary", on_click=select_example, disabled=not EXAMPLE.is_file(),
     )
     if not EXAMPLE.is_file():
         st.caption("Image d’exemple indisponible. Tu peux importer ta photo.")
     preview_slot = st.container()
 
-results_column.subheader("Images similaires")
+results_column.subheader(":green[Images similaires]")
 results_column.caption("Plus la distance est faible, plus les images sont proches pour le modèle.")
 if upload is not None:
     st.session_state.example_selected = False
@@ -138,12 +138,12 @@ for rank, index in enumerate(ranks, 1):
             with Image.open(path) as source:
                 thumbnail = ImageOps.pad(
                     ImageOps.exif_transpose(source).convert("RGB"), (360, 270),
-                    method=Image.Resampling.LANCZOS, color="#EEF4F0",
+                    method=Image.Resampling.LANCZOS, color="#E6EFE5",
                 )
         except OSError:
             st.warning("Impossible d’afficher cette image.")
             continue
         category = str(categories[index]).replace("_", " ")
         st.image(thumbnail, alt=f"Résultat {rank}, catégorie {category}", width="stretch")
-        st.markdown(f"**{rank}. {category}**")
+        st.markdown(f":green-background[**{rank}**] **{category}**")
         st.caption(f"Distance {scores[index]:.4f}")

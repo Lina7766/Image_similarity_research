@@ -1,10 +1,11 @@
 [theme]
 base = "light"
-primaryColor = "#285B52"
-backgroundColor = "#FFFEFB"
-secondaryBackgroundColor = "#EBF2EC"
-textColor = "#192A27"
-borderColor = "#C7D6CE"
+primaryColor = "#235C49"
+backgroundColor = "#FAF8F1"
+secondaryBackgroundColor = "#DFECE1"
+textColor = "#1B2C25"
+borderColor = "#ADC5B1"
+greenColor = "#276344"
 baseRadius = "12px"
 buttonRadius = "8px"
 headingFontWeights = [650, 600, 600]
