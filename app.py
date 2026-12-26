@@ -1,9 +1,11 @@
+from hashlib import sha256
 from pathlib import Path
 from zipfile import BadZipFile
 
 import streamlit as st
 from PIL import Image, ImageOps
 
+from crop_selector import crop_bounds, select_crop
 from image_embeddings import (
     MODEL_FILENAME,
     SEMANTIC_INDEX_FILENAME,
@@ -87,9 +89,18 @@ if upload is not None:
 using_example = st.session_state.get("example_selected", False)
 source_file = EXAMPLE if using_example else upload
 if source_file is None:
+    st.session_state.pop("crop_source", None)
     with results_column.container(border=True):
         st.write("Importe une photo ou essaie l’image d’exemple pour lancer la recherche.")
     st.stop()
+
+source_key = (
+    f"example_{st.session_state.upload_revision}"
+    if using_example else sha256(upload.getbuffer()).hexdigest()
+)
+if st.session_state.get("crop_source") != source_key:
+    st.session_state.crop_source = source_key
+    st.session_state.active_crop = None
 
 try:
     with Image.open(source_file, formats=UPLOAD_FORMATS) as source:
@@ -110,7 +121,22 @@ preview.thumbnail((480, 400))
 with preview_slot:
     if using_example:
         st.caption("Exemple Caltech-101 · Cette image peut aussi apparaître dans les résultats.")
-    st.image(preview, alt="Photo utilisée pour la recherche", width="stretch")
+    editing = st.toggle("Sélectionner une zone", key=f"crop_edit_{source_key}")
+    if editing:
+        box = crop_bounds(select_crop(preview, key=f"crop_box_{source_key}"), query.size)
+        if st.button("Rechercher dans cette zone", disabled=box is None, width="stretch"):
+            st.session_state.active_crop = box
+    if st.session_state.active_crop and st.button("Revenir à la photo entière", width="stretch"):
+        st.session_state.active_crop = None
+    if not editing:
+        shown = query.crop(st.session_state.active_crop) if st.session_state.active_crop else preview
+        shown.thumbnail((480, 400))
+        st.image(shown, alt="Photo utilisée pour la recherche", width="stretch")
+
+active_crop = st.session_state.active_crop
+if active_crop:
+    query = query.crop(active_crop)
+results_column.caption("Recherche dans la zone sélectionnée" if active_crop else "Recherche sur la photo entière")
 
 try:
     with results_column:
